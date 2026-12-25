@@ -65,7 +65,7 @@ estimate_seroincidence_ui <- function(id) {
 
 #' @title Server Logic for Seroincidence Estimation
 #' @importFrom shiny moduleServer req renderTable showNotification observe
-#' @importFrom dplyr %>%
+#' @importFrom dplyr |>
 #' @importFrom shiny checkboxGroupInput
 #' @importFrom shiny selectInput
 #' @importFrom shiny isolate
@@ -105,9 +105,9 @@ estimate_seroincidence_server <- function(id,
         selectInput(
           ns("stratification_column"),
           label = "Choose Stratification",
-          choices = isolate(pop_data()) %>%
-            dplyr::select(-imported_data$selected_id()) %>%
-            dplyr::select(-"antigen_iso") %>%
+          choices = isolate(pop_data()) |>
+            dplyr::select(-imported_data$selected_id()) |>
+            dplyr::select(-"antigen_iso") |>
             names()
         )
       }
@@ -117,7 +117,7 @@ estimate_seroincidence_server <- function(id,
 
     pop_df <- reactive({
       req(pop_data())
-      pop_data() %>%
+      pop_data() |>
         serocalculator::as_pop_data(
           age = imported_data$selected_age(),
           value = imported_data$selected_value(),

@@ -84,6 +84,7 @@ summary_tab_server <- function(id) {
         "))
       )
 
+      # nolint start: line_length_linter. A URL cannot be wrapped.
       HTML("
         <div class='wrapped-text'>
           <p>The <strong>serocalculator</strong> R package provides a rapid and
@@ -145,7 +146,7 @@ summary_tab_server <- function(id) {
             and quantitative antibody results (Pop Data)
             </li>
             <li>Noise parameters (Noise Data)</li>
-            <li>Modeleded longitudinal seroresponse parameters
+            <li>Modeled longitudinal seroresponse parameters
             (Seroresponse Data)</li>
           </ul>
 
@@ -155,6 +156,7 @@ summary_tab_server <- function(id) {
           GitHub</a>.</p>
         </div>
       ")
+      # nolint end
     })
   })
 }
