@@ -187,8 +187,8 @@ inspect_data_server <- function(id,
         # Check if the data is not empty and has numeric columns
         if (!is.null(selected_df) && nrow(selected_df) > 0) {
           renderTable({
-            skimr::skim(selected_df) %>%
-              skimr::yank("numeric") %>%
+            skimr::skim(selected_df) |>
+              skimr::yank("numeric") |>
               dplyr::mutate(n_observations = nrow(selected_df))
           })
         } else {
@@ -207,9 +207,9 @@ inspect_data_server <- function(id,
         if (is.null(imported_data$selected_id())) {
           showNotification("ID variable not selected for Pop Data")
         } else if (input$updatedData_ext == "Pop Data") {
-          df <- isolate(pop_data()) %>%
-            dplyr::select(where(~ !is.numeric(.))) %>%
-            dplyr::select(-antigen_iso) %>%
+          df <- isolate(pop_data()) |>
+            dplyr::select(where(~ !is.numeric(.))) |>
+            dplyr::select(-antigen_iso) |>
             dplyr::select(-imported_data$selected_id())
 
           # available choices
@@ -229,7 +229,7 @@ inspect_data_server <- function(id,
       output$antigen_type <- renderUI({
         if (input$updatedData_ext == "Curve Data") {
           df <- pop_data()
-          antigen_types <- df$antigen_iso %>% unique()
+          antigen_types <- df$antigen_iso |> unique()
 
           checkboxGroupInput(
             session$ns("output_antigen"),
@@ -261,7 +261,7 @@ inspect_data_server <- function(id,
       output$visualize <- renderPlot({
         if (input$updatedData_ext == "Pop Data") {
           # Convert reactive data object to data.frame
-          selected_df <- isolate(pop_data()) %>%
+          selected_df <- isolate(pop_data()) |>
             serocalculator::as_pop_data(
               antigen_isos = NULL,
               age = imported_data$selected_age(),
@@ -270,7 +270,7 @@ inspect_data_server <- function(id,
             )
 
           if (!is.null(input$antigen_type) && length(input$antigen_type) > 0) {
-            selected_df <- selected_df %>%
+            selected_df <- selected_df |>
               filter(antigen_iso %in% input$antigen_type)
           } else {
             message("No antigen type selected; skipping filter step.")
@@ -283,14 +283,14 @@ inspect_data_server <- function(id,
 
           # NOTE: subset by antigen_type
           if (input$type_visualization == "Density") {
-            selected_df %>%
+            selected_df |>
               serocalculator::autoplot(
                 type = "density",
                 strata = input$choosen_stratification,
                 log = input$check_log
               )
           } else if (input$type_visualization == "Age Scatter") {
-            selected_df %>%
+            selected_df |>
               serocalculator::autoplot(
                 type = "age-scatter",
                 strata = input$choosen_stratification,
@@ -300,30 +300,30 @@ inspect_data_server <- function(id,
         } else if (input$updatedData_ext == "Curve Data") {
           # Convert reactive data object to data.frame
           selected_df <- isolate({
-            curve_data() %>%
-              serocalculator::as_curve_params(
+            curve_data() |>
+              serocalculator::as_sr_params(
                 antigen_isos = input$output_antigen
               )
           })
 
 
           if (!is.null(input$antigen_type) && length(input$antigen_type) > 0) {
-            selected_df <- selected_df %>%
+            selected_df <- selected_df |>
               filter(antigen_iso %in% input$antigen_type)
           } else {
             message("No antigen type selected; skipping filter step.")
           }
 
           if (input$type_visualization == "Decay") {
-            selected_df %>%
+            selected_df |>
               serocalculator::autoplot(antigen_isos = input$output_antigen)
           } else if (input$type_visualization == "Distribution") {
-            selected_df %>%
+            selected_df |>
               tidyr::pivot_longer(
                 cols = tidyselect::all_of(c("y0", "y1", "t1", "alpha", "r")),
                 names_to = "parameter",
                 values_to = "value"
-              ) %>%
+              ) |>
               ggplot2::ggplot(aes(x = value)) +
               ggplot2::geom_density() +
               ggplot2::facet_grid(parameter ~ .) +

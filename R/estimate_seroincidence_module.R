@@ -65,7 +65,6 @@ estimate_seroincidence_ui <- function(id) {
 
 #' @title Server Logic for Seroincidence Estimation
 #' @importFrom shiny moduleServer req renderTable showNotification observe
-#' @importFrom dplyr %>%
 #' @importFrom shiny checkboxGroupInput
 #' @importFrom shiny selectInput
 #' @importFrom shiny isolate
@@ -105,9 +104,9 @@ estimate_seroincidence_server <- function(id,
         selectInput(
           ns("stratification_column"),
           label = "Choose Stratification",
-          choices = isolate(pop_data()) %>%
-            dplyr::select(-imported_data$selected_id()) %>%
-            dplyr::select(-"antigen_iso") %>%
+          choices = isolate(pop_data()) |>
+            dplyr::select(-imported_data$selected_id()) |>
+            dplyr::select(-"antigen_iso") |>
             names()
         )
       }
@@ -117,7 +116,7 @@ estimate_seroincidence_server <- function(id,
 
     pop_df <- reactive({
       req(pop_data())
-      pop_data() %>%
+      pop_data() |>
         serocalculator::as_pop_data(
           age = imported_data$selected_age(),
           value = imported_data$selected_value(),
@@ -145,17 +144,17 @@ estimate_seroincidence_server <- function(id,
       )
       output$est_incidence <- renderTable({
         if (input$choose_stratification == "overall") {
-          est <- serocalculator::estimate_scr(
+          est <- serocalculator::est_seroincidence(
             pop_data = pop_df(),
-            curve_params = curve_df(),
+            sr_params = curve_df(),
             noise_params = noise_df(),
             antigen_isos = input$antigen_available,
             verbose = TRUE
           )
         } else if (input$choose_stratification == "stratified") {
-          est <- serocalculator::estimate_scr_by(
+          est <- serocalculator::est_seroincidence_by(
             pop_data = pop_df(),
-            curve_params = curve_df(),
+            sr_params = curve_df(),
             noise_params = noise_df(),
             verbose = TRUE,
             antigen_isos = input$antigen_available,

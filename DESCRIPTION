@@ -1,6 +1,6 @@
 Package: shiny.serocalculator
 Title: estimates of the frequency with which seroconversions
-Version: 0.0.0.9008
+Version: 0.0.0.9009
 Authors@R: 
     c(
   person(given = "Peter", family = "Teunis", email = "p.teunis@emory.edu", role = c("aut", "cph"), comment = "Author of the method and original code."),
@@ -19,11 +19,10 @@ Depends: R (>= 4.1.0),
 License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Imports:
     ggplot2,
     shinyalert,
-    serocalculator (>= 1.3.0.9034),
+    serocalculator (>= 1.4.0),
     dplyr,
     shinythemes,
     shinybusy,
@@ -40,5 +39,6 @@ Config/Needs/check: shinytest2
 URL: https://ucd-serg.github.io/shiny_serocalculator/
 Language: en-US
 Config/testthat/edition: 3
-Remotes:  
+Remotes: 
     ucd-serg/serocalculator
+Config/roxygen2/version: 8.1.2

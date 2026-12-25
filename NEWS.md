@@ -1,5 +1,12 @@
 # shiny.serocalculator (development version)
 
+* Fix a crash when running an estimate: the app now calls
+  `serocalculator::est_seroincidence()` and `est_seroincidence_by()`.
+* Link directly to the cited articles and package website instead of
+  `bit.ly` short links.
+* Load curve data with `serocalculator::load_sr_params()` and `as_sr_params()`
+  instead of the deprecated names.
+
 * Initial CRAN submission.
 
 ## User-facing changes

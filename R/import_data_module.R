@@ -325,7 +325,7 @@ import_data_server <- function(id,
           incProgress(0.5)
           curve_data_result <- tryCatch(
             {
-              serocalculator::load_curve_params(
+              serocalculator::load_sr_params(
                 file_path = input$curve_data_url
               )
             },
@@ -562,9 +562,11 @@ import_data_server <- function(id,
             style.backgroundColor = "MediumSeaGreen";'
           )
         }
-        if (is.null(pop_data()) &&
-              is.null(curve_data()) &&
-              is.null(noise_data())) {
+        if (all(
+          is.null(pop_data()),
+          is.null(curve_data()),
+          is.null(noise_data())
+        )) {
           shinyjs::runjs(
             'document.getElementById("status_circle")
             .style.backgroundColor = "Tomato";'
