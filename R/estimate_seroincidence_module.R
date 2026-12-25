@@ -65,7 +65,7 @@ estimate_seroincidence_ui <- function(id) {
 
 #' @title Server Logic for Seroincidence Estimation
 #' @importFrom shiny moduleServer req renderTable showNotification observe
-#' @importFrom dplyr |>
+#' @importFrom dplyr %>%
 #' @importFrom shiny checkboxGroupInput
 #' @importFrom shiny selectInput
 #' @importFrom shiny isolate
