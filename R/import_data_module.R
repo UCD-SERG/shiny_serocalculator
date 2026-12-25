@@ -562,9 +562,11 @@ import_data_server <- function(id,
             style.backgroundColor = "MediumSeaGreen";'
           )
         }
-        if (is.null(pop_data()) &&
-              is.null(curve_data()) &&
-              is.null(noise_data())) {
+        if (all(
+          is.null(pop_data()),
+          is.null(curve_data()),
+          is.null(noise_data())
+        )) {
           shinyjs::runjs(
             'document.getElementById("status_circle")
             .style.backgroundColor = "Tomato";'
