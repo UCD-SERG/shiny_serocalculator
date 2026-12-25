@@ -9,6 +9,10 @@
 - Link directly to the cited articles and package website instead of
   `bit.ly` short links.
 
+- Load curve data with
+  [`serocalculator::load_sr_params()`](https://rdrr.io/pkg/serocalculator/man/load_sr_params.html)
+  and `as_sr_params()` instead of the deprecated names.
+
 - Initial CRAN submission.
 
 ### User-facing changes
